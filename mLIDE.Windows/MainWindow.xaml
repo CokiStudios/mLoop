@@ -1,0 +1,80 @@
+<Window
+    x:Class="MLide.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Grid x:Name="Root">
+        <Grid x:Name="Workspace">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <MenuBar x:Name="Menus" Margin="8,4,8,0"/>
+
+            <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="8" Padding="12,6,12,10">
+                <Button x:Name="MenuButton" Click="OnStartMenu"/>
+                <Button x:Name="RunButton" Click="OnRun"/>
+                <Button x:Name="SendButton" Click="OnSend" Style="{ThemeResource AccentButtonStyle}"/>
+                <DropDownButton x:Name="BoardButton">
+                    <DropDownButton.Flyout>
+                        <MenuFlyout x:Name="BoardMenu" Opening="OnBoardMenu" Placement="Bottom"/>
+                    </DropDownButton.Flyout>
+                </DropDownButton>
+            </StackPanel>
+
+            <Grid Grid.Row="2">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="2*" MinWidth="360"/>
+                    <ColumnDefinition Width="*" MinWidth="300"/>
+                </Grid.ColumnDefinitions>
+
+                <RichEditBox x:Name="Editor" Margin="12,0,6,12" FontFamily="Cascadia Mono, Consolas" FontSize="14"
+                             IsSpellCheckEnabled="False" TextWrapping="NoWrap" AcceptsReturn="True"
+                             TextChanged="OnTextChanged" PreviewKeyDown="OnEditorKey"
+                             ScrollViewer.HorizontalScrollBarVisibility="Auto"/>
+
+                <Grid Grid.Column="1" Margin="6,0,12,12">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <SelectorBar x:Name="Side" SelectionChanged="OnSide">
+                        <SelectorBarItem x:Name="ConsoleTab" IsSelected="True"/>
+                        <SelectorBarItem x:Name="PinsTab"/>
+                    </SelectorBar>
+                    <Border Grid.Row="1" CornerRadius="8" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
+                        <Grid>
+                            <ScrollViewer x:Name="ConsoleScroll">
+                                <TextBlock x:Name="ConsoleText" Padding="10" FontFamily="Cascadia Mono, Consolas"
+                                           TextWrapping="Wrap" IsTextSelectionEnabled="True"/>
+                            </ScrollViewer>
+                            <ScrollViewer x:Name="PinsScroll" Visibility="Collapsed">
+                                <StackPanel x:Name="PinsPanel" Padding="10" Spacing="8"/>
+                            </ScrollViewer>
+                        </Grid>
+                    </Border>
+                    <Grid x:Name="CommandRow" Grid.Row="2" ColumnSpacing="8" Margin="0,8,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBox x:Name="CommandLine" FontFamily="Cascadia Mono, Consolas" KeyDown="OnCommandKey"/>
+                        <Button x:Name="ClearButton" Grid.Column="1" Click="OnClear"/>
+                    </Grid>
+                </Grid>
+            </Grid>
+        </Grid>
+
+        <!-- Start menu: everything is one click or one number away -->
+        <Grid x:Name="StartMenu" Background="{ThemeResource SmokeFillColorDefaultBrush}" KeyDown="OnStartKey">
+            <Border HorizontalAlignment="Center" VerticalAlignment="Center" Width="380" Padding="24" CornerRadius="12"
+                    Background="{ThemeResource SolidBackgroundFillColorBaseBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+                <StackPanel x:Name="StartItems" Spacing="6"/>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

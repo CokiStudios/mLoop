@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Bloques de MicroLoop — Coki Studios</title>
+    <meta name="description" content="Programa una Raspberry Pi Pico arrastrando bloques: pruébalo en la placa simulada y envíalo por USB. Program a Raspberry Pi Pico with blocks.">
+    <link rel="canonical" href="https://edu.cokistudios.com/blocks/">
+    <link rel="icon" type="image/svg+xml" href="/assets/cs-logo.svg">
+    <link rel="alternate icon" type="image/png" sizes="192x192" href="/assets/cs-icon-192.png">
+    <script src="/coki-theme.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" crossorigin>
+    <link href="style.css" rel="stylesheet">
+</head>
+<body data-tab="blocks">
+    <header class="top">
+        <a class="brand" href="/" aria-label="Coki Studios Edu"><img src="/assets/cs-logo.svg" alt="" width="32" height="32"></a>
+        <input id="name" class="name" maxlength="40" autocomplete="off" spellcheck="false">
+        <button type="button" id="files"></button>
+        <div class="views" id="views" role="group">
+            <button type="button" data-view="blocks"></button>
+            <button type="button" data-view="circuit"></button>
+            <button type="button" data-view="both"></button>
+        </div>
+        <span class="gap"></span>
+        <button type="button" id="undo" class="icon"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 4L4 8l4 4M4 8h8a4 4 0 0 1 0 8H9"/></svg></button>
+        <button type="button" id="redo" class="icon"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4l4 4-4 4M16 8H8a4 4 0 0 0 0 8h3"/></svg></button>
+        <button type="button" id="send" class="line"></button>
+        <button type="button" id="run" class="main"></button>
+        <button type="button" id="account" class="icon" popovertarget="account-menu" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="7" r="3.2"/><path d="M4 17a6 6 0 0 1 12 0"/></svg></button>
+        <button type="button" id="lang" class="icon"></button>
+        <button type="button" id="theme-toggle" class="icon theme-toggle-btn"></button>
+    </header>
+    <div id="account-menu" class="account-menu" popover>
+        <strong id="account-name"></strong>
+        <span id="account-email"></span>
+        <button type="button" id="account-action"></button>
+        <p id="account-error" role="alert"></p>
+    </div>
+    <main>
+        <nav class="rail"><div class="res" id="rail"></div></nav>
+        <section class="palette" id="palette" data-trash>
+            <input type="search" id="find" autocomplete="off" spellcheck="false">
+            <div class="pieces" id="pieces"></div>
+            <div class="bin" aria-hidden="true"></div>
+        </section>
+        <section class="space" id="space">
+            <div class="hint" id="hint" hidden></div>
+            <div class="view">
+                <button type="button" id="less" class="icon"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10h10"/></svg></button>
+                <button type="button" id="fit" class="icon"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 8V4h4M12 4h4v4M16 12v4h-4M8 16H4v-4"/></svg></button>
+                <button type="button" id="more" class="icon"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 5v10M5 10h10"/></svg></button>
+            </div>
+        </section>
+        <section class="parts" id="parts" data-trash></section>
+        <section class="bench-slot" id="bench-slot"></section>
+        <aside class="side">
+            <div class="switch" role="tablist">
+                <button type="button" role="tab" id="tab-board" aria-controls="board"></button>
+                <button type="button" role="tab" id="tab-code" aria-controls="code"></button>
+            </div>
+            <div class="board" id="board" role="tabpanel" aria-labelledby="tab-board"></div>
+            <div class="code" id="code" role="tabpanel" aria-labelledby="tab-code">
+                <div class="paper">
+                    <pre id="paint" aria-hidden="true"></pre>
+                    <textarea id="text" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off"></textarea>
+                </div>
+                <p class="wrong" id="wrong" role="status"></p>
+            </div>
+            <div class="console">
+                <div class="head"><h2 id="console-title"></h2><button type="button" id="clear"></button></div>
+                <pre id="out" tabindex="0"></pre>
+            </div>
+        </aside>
+    </main>
+    <nav class="tabs">
+        <button type="button" data-go="blocks"></button>
+        <button type="button" data-go="circuit"></button>
+        <button type="button" data-go="board"></button>
+        <button type="button" data-go="code"></button>
+    </nav>
+    <input type="file" id="file" accept=".mloopm,.mloopproj,.mloop,.loop,.txt,text/plain" hidden>
+    <noscript>Activa JavaScript para usar los bloques. / Enable JavaScript to use the blocks.</noscript>
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>

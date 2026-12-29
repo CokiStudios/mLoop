@@ -1,0 +1,80 @@
+[
+ {
+  "es": "Parpadeo",
+  "en": "Blink",
+  "codeES": "// El LED de la placa prende y apaga\nloop {\n    led(HIGH)\n    sleep(500)\n    led(LOW)\n    sleep(500)\n}",
+  "codeEN": "// The board LED turns on and off\nloop {\n    led(HIGH)\n    sleep(500)\n    led(LOW)\n    sleep(500)\n}"
+ },
+ {
+  "es": "Semáforo",
+  "en": "Traffic light",
+  "codeES": "// Rojo en GP12, amarillo en GP14 y verde en GP15\nloop {\n    pin.write(12, HIGH)\n    sleep(3 * 1000)\n    pin.write(12, LOW)\n    pin.write(15, HIGH)\n    sleep(3 * 1000)\n    pin.write(15, LOW)\n    repeat 3 {\n        pin.write(14, HIGH)\n        sleep(300)\n        pin.write(14, LOW)\n        sleep(300)\n    }\n}",
+  "codeEN": "// Red on GP12, yellow on GP14 and green on GP15\nloop {\n    pin.write(12, HIGH)\n    sleep(3 * 1000)\n    pin.write(12, LOW)\n    pin.write(15, HIGH)\n    sleep(3 * 1000)\n    pin.write(15, LOW)\n    repeat 3 {\n        pin.write(14, HIGH)\n        sleep(300)\n        pin.write(14, LOW)\n        sleep(300)\n    }\n}"
+ },
+ {
+  "es": "Semáforo con pitido",
+  "en": "Beeping traffic light",
+  "codeES": "// Buzzer pasivo en GP13, con una resistencia de 1 kΩ\nloop {\n    pin.write(12, HIGH)\n    sleep(3 * 1000)\n    pin.write(12, LOW)\n    pin.write(15, HIGH)\n    sleep(3 * 1000)\n    pin.write(15, LOW)\n    repeat 3 {\n        pin.write(14, HIGH)\n        tone(13, 880)\n        sleep(300)\n        pin.write(14, LOW)\n        tone(13, 0)\n        sleep(300)\n    }\n}",
+  "codeEN": "// Passive buzzer on GP13, with a 1 kΩ resistor\nloop {\n    pin.write(12, HIGH)\n    sleep(3 * 1000)\n    pin.write(12, LOW)\n    pin.write(15, HIGH)\n    sleep(3 * 1000)\n    pin.write(15, LOW)\n    repeat 3 {\n        pin.write(14, HIGH)\n        tone(13, 880)\n        sleep(300)\n        pin.write(14, LOW)\n        tone(13, 0)\n        sleep(300)\n    }\n}"
+ },
+ {
+  "es": "Control de juego (SeriaLink)",
+  "en": "Game controller (SeriaLink)",
+  "codeES": "// La Pico avisa cada vez que presionas el botón\npin.mode(15, IN_PULLUP)\n\nfn press_15() {\n    serialink.send(\"salto\")\n}\n\npin.on(15, FALL, press_15, 50)",
+  "codeEN": "// The Pico tells the computer about each press\npin.mode(15, IN_PULLUP)\n\nfn press_15() {\n    serialink.send(\"jump\")\n}\n\npin.on(15, FALL, press_15, 50)"
+ },
+ {
+  "es": "Control de flechas (SeriaLink)",
+  "en": "Arrow controller (SeriaLink)",
+  "codeES": "// Flechas: GP10 arriba, GP11 abajo, GP12 izquierda, GP13 derecha\npin.mode(10, IN_PULLUP)\npin.mode(11, IN_PULLUP)\npin.mode(12, IN_PULLUP)\npin.mode(13, IN_PULLUP)\nlet up = 1\nlet down = 1\nlet left = 1\nlet right = 1\nloop {\n    if pin.read(10) == 0 and up == 1 {\n        serialink.send(\"up\")\n    }\n    up = pin.read(10)\n    if pin.read(11) == 0 and down == 1 {\n        serialink.send(\"down\")\n    }\n    down = pin.read(11)\n    if pin.read(12) == 0 and left == 1 {\n        serialink.send(\"left\")\n    }\n    left = pin.read(12)\n    if pin.read(13) == 0 and right == 1 {\n        serialink.send(\"right\")\n    }\n    right = pin.read(13)\n\n    let said = serialink.read()\n    if said == \"eat\" {\n        led(HIGH)\n        sleep(60)\n        led(LOW)\n    } else if said == \"over\" {\n        repeat 3 {\n            led(HIGH)\n            sleep(120)\n            led(LOW)\n            sleep(120)\n        }\n    }\n    sleep(10)\n}",
+  "codeEN": "// Arrows: GP10 up, GP11 down, GP12 left, GP13 right\npin.mode(10, IN_PULLUP)\npin.mode(11, IN_PULLUP)\npin.mode(12, IN_PULLUP)\npin.mode(13, IN_PULLUP)\nlet up = 1\nlet down = 1\nlet left = 1\nlet right = 1\nloop {\n    if pin.read(10) == 0 and up == 1 {\n        serialink.send(\"up\")\n    }\n    up = pin.read(10)\n    if pin.read(11) == 0 and down == 1 {\n        serialink.send(\"down\")\n    }\n    down = pin.read(11)\n    if pin.read(12) == 0 and left == 1 {\n        serialink.send(\"left\")\n    }\n    left = pin.read(12)\n    if pin.read(13) == 0 and right == 1 {\n        serialink.send(\"right\")\n    }\n    right = pin.read(13)\n\n    let said = serialink.read()\n    if said == \"eat\" {\n        led(HIGH)\n        sleep(60)\n        led(LOW)\n    } else if said == \"over\" {\n        repeat 3 {\n            led(HIGH)\n            sleep(120)\n            led(LOW)\n            sleep(120)\n        }\n    }\n    sleep(10)\n}"
+ },
+ {
+  "es": "Botón y luz",
+  "en": "Button and light",
+  "codeES": "let veces = 0\n\nfn press_15() {\n    veces += 1\n    pin.toggle(12)\n    print(\"Van {veces}\")\n}\n\npin.mode(15, IN_PULLUP)\npin.on(15, FALL, press_15, 50)",
+  "codeEN": "let count = 0\n\nfn press_15() {\n    count += 1\n    pin.toggle(12)\n    print(\"That makes {count}\")\n}\n\npin.mode(15, IN_PULLUP)\npin.on(15, FALL, press_15, 50)"
+ },
+ {
+  "es": "Luz de noche",
+  "en": "Night light",
+  "codeES": "// Gira la perilla: menos luz afuera, más brillo adentro\nloop {\n    let luz = adc.read(26)\n    if luz < 2000 {\n        pwm(15, map(luz, 0, 2000, 255, 0))\n    } else {\n        pin.write(15, LOW)\n    }\n    sleep(20)\n}",
+  "codeEN": "// Turn the knob: the darker it gets, the brighter the light\nloop {\n    let light = adc.read(26)\n    if light < 2000 {\n        pwm(15, map(light, 0, 2000, 255, 0))\n    } else {\n        pin.write(15, LOW)\n    }\n    sleep(20)\n}"
+ },
+ {
+  "es": "Servo con perilla",
+  "en": "Servo and knob",
+  "codeES": "loop {\n    servo(16, map(adc.read(26), 0, 4095, 0, 180))\n    sleep(20)\n}",
+  "codeEN": "loop {\n    servo(16, map(adc.read(26), 0, 4095, 0, 180))\n    sleep(20)\n}"
+ },
+ {
+  "es": "Piano de botones",
+  "en": "Button piano",
+  "codeES": "// Tres botones, tres notas\npin.mode(13, IN_PULLUP)\npin.mode(14, IN_PULLUP)\npin.mode(15, IN_PULLUP)\nloop {\n    if pin.read(13) == 0 {\n        tone(18, 262)\n    } else if pin.read(14) == 0 {\n        tone(18, 330)\n    } else if pin.read(15) == 0 {\n        tone(18, 392)\n    } else {\n        tone(18, 0)\n    }\n    sleep(10)\n}",
+  "codeEN": "// Three buttons, three notes\npin.mode(13, IN_PULLUP)\npin.mode(14, IN_PULLUP)\npin.mode(15, IN_PULLUP)\nloop {\n    if pin.read(13) == 0 {\n        tone(18, 262)\n    } else if pin.read(14) == 0 {\n        tone(18, 330)\n    } else if pin.read(15) == 0 {\n        tone(18, 392)\n    } else {\n        tone(18, 0)\n    }\n    sleep(10)\n}"
+ },
+ {
+  "es": "Reflejos",
+  "en": "Reflexes",
+  "codeES": "// Presiona en cuanto prenda la luz\npin.mode(15, IN_PULLUP)\nloop {\n    print(\"Prepárate...\")\n    sleep(random(1000, 4000))\n    pin.write(12, HIGH)\n    let inicio = millis()\n    while not (pin.read(15) == 0) {\n        sleep(1)\n    }\n    print(\"Tardaste {millis() - inicio} ms\")\n    pin.write(12, LOW)\n    sleep(2 * 1000)\n}",
+  "codeEN": "// Press as soon as the light turns on\npin.mode(15, IN_PULLUP)\nloop {\n    print(\"Get ready...\")\n    sleep(random(1000, 4000))\n    pin.write(12, HIGH)\n    let start = millis()\n    while not (pin.read(15) == 0) {\n        sleep(1)\n    }\n    print(\"You took {millis() - start} ms\")\n    pin.write(12, LOW)\n    sleep(2 * 1000)\n}"
+ },
+ {
+  "es": "Arcoíris",
+  "en": "Rainbow",
+  "codeES": "neo_begin(17, 8)\nlet giro = 0\nloop {\n    for n in 0..8 {\n        neo[n] = rainbow(giro + n * 32)\n    }\n    neo_show()\n    giro += 4\n    sleep(20)\n}",
+  "codeEN": "neo_begin(17, 8)\nlet turn = 0\nloop {\n    for n in 0..8 {\n        neo[n] = rainbow(turn + n * 32)\n    }\n    neo_show()\n    turn += 4\n    sleep(20)\n}"
+ },
+ {
+  "es": "Termómetro",
+  "en": "Thermometer",
+  "codeES": "fn every_1000_ms() {\n    let grados = round(adc.temp(), 1)\n    print(\"El chip está a {grados} °C\")\n    if grados > 40 {\n        led(HIGH)\n    } else {\n        led(LOW)\n    }\n}\n\nevery(1000, every_1000_ms)",
+  "codeEN": "fn every_1000_ms() {\n    let degrees = round(adc.temp(), 1)\n    print(\"The chip is at {degrees} °C\")\n    if degrees > 40 {\n        led(HIGH)\n    } else {\n        led(LOW)\n    }\n}\n\nevery(1000, every_1000_ms)"
+ },
+ {
+  "es": "Onda con PIO",
+  "en": "PIO wave",
+  "codeES": "// Una onda de 1000 Hz en GP2 que no gasta procesador\npio cuadrada {\n.wrap_target\n    set pins, 1 [31]\n    set pins, 0 [31]\n.wrap\n}\n\nlet motor = pio.start(cuadrada, set=2, freq=64000)\nprint(\"Suena en la máquina {motor}\")\nsleep(5 * 1000)\npio.stop(motor)",
+  "codeEN": "// A 1000 Hz wave on GP2 that takes no processor time\npio square {\n.wrap_target\n    set pins, 1 [31]\n    set pins, 0 [31]\n.wrap\n}\n\nlet machine = pio.start(square, set=2, freq=64000)\nprint(\"Running on machine {machine}\")\nsleep(5 * 1000)\npio.stop(machine)"
+ }
+]

@@ -1,0 +1,49 @@
+name: Build mLIDE for Windows (WinUI 3)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'mLIDE.Windows/**'
+      - 'mLIDE.macOS/mLIDE/Core/**'
+      - 'mLIDE.macOS/mLIDE/Examples.json'
+      - 'MicroLoop/include/**'
+      - 'MicroLoop/src/mloop_hal_web.cpp'
+      - 'LoopingEngine/cpp/LoopingSeriaLink.hpp'
+      - '.github/workflows/mlide-windows.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Native core (simulator and CS SeriaLink)
+        shell: bash
+        run: |
+          g++ -std=gnu++17 -O2 -s -shared -static -I mLIDE.macOS/mLIDE/Core -I MicroLoop/include \
+            mLIDE.macOS/mLIDE/Core/SimCore.cpp mLIDE.macOS/mLIDE/Core/Board.cpp \
+            -o mLIDE.Windows/mlidecore.dll -lwinusb -lsetupapi
+      - name: WinUI 3 app
+        run: dotnet publish mLIDE.Windows/mLIDE.csproj -c Release -p:Platform=x64 -o out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mLIDE-Windows-x64
+          path: out
+      - name: Release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          Compress-Archive -Path out/* -DestinationPath mLIDE-Windows-x64.zip
+          gh release view v1.0.0 *> $null
+          if ($LASTEXITCODE -eq 0) { gh release upload v1.0.0 mLIDE-Windows-x64.zip --clobber }
+          else { gh release create v1.0.0 mLIDE-Windows-x64.zip --title "mLIDE for Windows 1.0.0" --notes "Unzip and run mLIDE.exe. Not signed: Windows SmartScreen asks the first time. / Descomprime y abre mLIDE.exe. Sin firma: Windows pregunta la primera vez." }
+          exit $LASTEXITCODE

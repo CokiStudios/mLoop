@@ -1,0 +1,11 @@
+{
+  "version": "0.9.3",
+  "file": "mloop.uf2",
+  "size": 256000,
+  "sha256": "72763ca0467828b26c85a0cf6bdb38ef4e00a66b8719d26cd4d05bf075129096",
+  "bin": {
+    "file": "mloop.bin",
+    "size": 127792,
+    "sha256": "03bd02e1276a4daa46d72c59c0b25686cfd78f37f19264fae94f8e5c3ee020d6"
+  }
+}
