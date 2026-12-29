@@ -4,12 +4,12 @@ Program a Raspberry Pi Pico with MicroLoop. / Programa una Raspberry Pi Pico con
 
 ## Windows
 
-- **mLIDE**: download `mLIDE-Windows-x64.zip` from [Releases](../../releases), unzip it and run `mLIDE.exe`. It is not signed, so Windows asks the first time.
+- **mLIDE**: download `mLIDE-Setup.exe` from [Releases](../../releases) and run it (or use the `.zip` without installing). It is not signed, so Windows asks the first time.
 - **mLoop Blocks**: open <https://edu.cokistudios.com/blocks/> in Chrome or Edge. To run it from this copy: `python serve-blocks.py`.
 
 ## En español
 
-- **mLIDE**: descarga `mLIDE-Windows-x64.zip` en [Releases](../../releases), descomprímelo y abre `mLIDE.exe`. No está firmado, así que Windows pregunta la primera vez.
+- **mLIDE**: descarga `mLIDE-Setup.exe` en [Releases](../../releases) y ábrelo (o usa el `.zip` sin instalar). No está firmado, así que Windows pregunta la primera vez.
 - **mLoop Blocks**: abre <https://edu.cokistudios.com/blocks/> en Chrome o Edge. Para usar esta copia: `python serve-blocks.py`.
 
 ## Pico

@@ -37,6 +37,18 @@ jobs:
         with:
           name: mLIDE-Windows-x64
           path: out
+      - name: Installer
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress }
+          & $iscc mLIDE.Windows\installer.iss
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Try the installer
+        shell: pwsh
+        run: |
+          Start-Process .\mLIDE-Setup.exe -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/CURRENTUSER',"/DIR=$env:RUNNER_TEMP\mlide" -Wait
+          if (-not (Test-Path "$env:RUNNER_TEMP\mlide\mLIDE.exe")) { throw "not installed" }
       - name: Release
         shell: pwsh
         env:
@@ -44,6 +56,6 @@ jobs:
         run: |
           Compress-Archive -Path out/* -DestinationPath mLIDE-Windows-x64.zip
           gh release view v1.0.0 *> $null
-          if ($LASTEXITCODE -eq 0) { gh release upload v1.0.0 mLIDE-Windows-x64.zip --clobber }
-          else { gh release create v1.0.0 mLIDE-Windows-x64.zip --title "mLIDE for Windows 1.0.0" --notes "Unzip and run mLIDE.exe. Not signed: Windows SmartScreen asks the first time. / Descomprime y abre mLIDE.exe. Sin firma: Windows pregunta la primera vez." }
+          if ($LASTEXITCODE -eq 0) { gh release upload v1.0.0 mLIDE-Setup.exe mLIDE-Windows-x64.zip --clobber }
+          else { gh release create v1.0.0 mLIDE-Setup.exe mLIDE-Windows-x64.zip --title "mLIDE for Windows 1.0.0" --notes "Run mLIDE-Setup.exe, or unzip the .zip. Not signed: Windows SmartScreen asks the first time. / Abre mLIDE-Setup.exe o descomprime el .zip. Sin firma: Windows pregunta la primera vez." }
           exit $LASTEXITCODE
