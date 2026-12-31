@@ -1,6 +1,50 @@
 // Projects to start from. «español|English» picks the language.
 // Proyectos para empezar; los comentarios se vuelven notas entre los bloques.
 
+// Functions to write on a 16x2 I2C screen / funciones para escribir en la pantalla
+export const LCD = `fn «mitad|half»(v, rs) {
+    let b = v + 8 + rs
+    i2c.write(1, 0x27, [b + 4])
+    sleep(1)
+    i2c.write(1, 0x27, [b])
+    sleep(1)
+}
+
+fn «mandar|command»(v, rs) {
+    «mitad|half»(v - v % 16, rs)
+    «mitad|half»(v % 16 * 16, rs)
+}
+
+fn «iniciar|start»() {
+    «mitad|half»(48, 0)
+    sleep(5)
+    «mitad|half»(48, 0)
+    «mitad|half»(48, 0)
+    «mitad|half»(32, 0)
+    «mandar|command»(40, 0)
+    «mandar|command»(12, 0)
+    «mandar|command»(6, 0)
+}
+
+// «Reparte el mensaje en las dos líneas de 16 letras|Splits the message over the two 16 letter lines»
+fn «mostrar|show»(«texto|message») {
+    for i in 0..32 {
+        if i == 0 {
+            «mandar|command»(128, 0)
+        }
+        if i == 16 {
+            «mandar|command»(192, 0)
+        }
+        let c = " "
+        if i < len(«texto|message») {
+            c = «texto|message»[i]
+        }
+        «mandar|command»(ord(c), 1)
+    }
+}
+
+`;
+
 const LIST = [
   ['blink', 'Parpadeo', 'Blink', `// «El LED de la placa prende y apaga|The board LED turns on and off»
 loop {
@@ -216,48 +260,7 @@ loop {
 }
 
 every(1000, every_1000_ms)`],
-  ['btlcd', 'Mensajes del celular en LCD', 'Phone messages on an LCD', `fn «mitad|half»(v, rs) {
-    let b = v + 8 + rs
-    i2c.write(1, 0x27, [b + 4])
-    sleep(1)
-    i2c.write(1, 0x27, [b])
-    sleep(1)
-}
-
-fn «mandar|command»(v, rs) {
-    «mitad|half»(v - v % 16, rs)
-    «mitad|half»(v % 16 * 16, rs)
-}
-
-fn «iniciar|start»() {
-    «mitad|half»(48, 0)
-    sleep(5)
-    «mitad|half»(48, 0)
-    «mitad|half»(48, 0)
-    «mitad|half»(32, 0)
-    «mandar|command»(40, 0)
-    «mandar|command»(12, 0)
-    «mandar|command»(6, 0)
-}
-
-// «Reparte el mensaje en las dos líneas de 16 letras|Splits the message over the two 16 letter lines»
-fn «mostrar|show»(«texto|message») {
-    for i in 0..32 {
-        if i == 0 {
-            «mandar|command»(128, 0)
-        }
-        if i == 16 {
-            «mandar|command»(192, 0)
-        }
-        let c = " "
-        if i < len(«texto|message») {
-            c = «texto|message»[i]
-        }
-        «mandar|command»(ord(c), 1)
-    }
-}
-
-// «LCD 16x2 I2C: SDA en GP2, SCL en GP3. HC-06: TXD a GP1, RXD a GP0|16x2 I2C LCD: SDA on GP2, SCL on GP3. HC-06: TXD to GP1, RXD to GP0»
+  ['btlcd', 'Mensajes del celular en LCD', 'Phone messages on an LCD', `${LCD}// «LCD 16x2 I2C: SDA en GP2, SCL en GP3. HC-06: TXD a GP1, RXD a GP0|16x2 I2C LCD: SDA on GP2, SCL on GP3. HC-06: TXD to GP1, RXD to GP0»
 i2c.open(1, 2, 3, 100000)
 uart.open(0, 0, 1, 9600)
 sleep(500)
@@ -297,6 +300,8 @@ sleep(5 * 1000)
 pio.stop(«motor|machine»)`],
 ];
 
+export const inLang = (code, lang) => code.replace(/«([^|»]*)\|([^»]*)»/g, lang === 'es' ? '$1' : '$2');
+
 export const EXAMPLES = LIST.map(([id, es, en, code]) => ({
-  id, es, en, code: lang => code.replace(/«([^|»]*)\|([^»]*)»/g, lang === 'es' ? '$1' : '$2'),
+  id, es, en, code: lang => inLang(code, lang),
 }));

@@ -17,6 +17,7 @@ import { forgetWidths } from './view.js';
 import { Canvas } from './circuit/canvas.js';
 import { Bench } from './circuit/bench.js';
 import { CIRCUITS } from './circuit/examples.js';
+import { TEMPLATES } from './templates.js';
 import { CIRCUIT_WORDS } from './circuit/words.js';
 import { circuitFor } from './circuit/build.js';
 import { planOf } from './board.js';
@@ -760,9 +761,14 @@ function openCircuit(c) {
   openCode(c.code(lang), c[lang], { circuit: c.auto ? 'auto' : c });
   requestAnimationFrame(() => canvas.fit());
 }
+function openTemplate(p) {
+  if (view === 'blocks') setView(wide.matches ? 'both' : 'circuit'); // the circuit is what changes
+  openCode(p.code(lang), p[lang], { circuit: p });
+}
 function filesMenu() {
   popups.menu($('files'), [
     { text: t('newProject'), run: () => openCode('', t('noName')) },
+    { text: t('templates'), run: () => popups.menu($('files'), TEMPLATES.map(p => ({ text: p[lang], run: () => openTemplate(p) }))) },
     { text: t('openFile'), run: () => $('file').click() },
     { text: t('saveFile'), run: download },
     { text: t('saveProject'), run: downloadProject },
